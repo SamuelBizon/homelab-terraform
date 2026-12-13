@@ -14,7 +14,7 @@
 ![homelab-proxmox-infra.drawio.png](homelab-proxmox-infra.drawio.png)
 
 ---
-
+s
 ### Workflow
 ```bash
 source .env
