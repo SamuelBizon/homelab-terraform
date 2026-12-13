@@ -8,6 +8,11 @@ Infrastructure as Code for homelab Proxmox + Ceph cluster and more
 
 ---
 
+### Proxmox Infra Overview
+![homelab-proxmox-infra.drawio.png](homelab-proxmox-infra.drawio.png)
+
+---
+
 ### Workflow
 ```bash
 source .env
