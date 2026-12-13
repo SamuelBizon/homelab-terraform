@@ -6,6 +6,8 @@ Infrastructure as Code for homelab Proxmox + Ceph cluster and more
 - [tfstate + state locking](#tfstate--state-locking)
 - [Proxmox](#proxmox)
 
+---
+
 ### Workflow
 ```bash
 source .env
@@ -16,16 +18,19 @@ terraform plan
 terraform apply
 ```
 
+---
 
 ### tfstate + state locking
 Hosted in AWS S3.
 - Bucket -> `sb-homelab-tfstate`
 - User -> `terraform-homelab` (Policy -> `sb-homelab-tfstate_GET-PUT-DELETE`)
 
+---
 
 ### Proxmox
 - User -> `terraform@pve!terraform`
 
+---
 
 ### Required .env
 ```bash
