@@ -2,6 +2,7 @@
 Infrastructure as Code for homelab Proxmox + Ceph cluster and more
 
 ### Table of Contents
+- [Proxmox Infra Overview](#proxmox-infra-overview)
 - [Workflow](#workflow)
 - [tfstate + state locking](#tfstate--state-locking)
 - [Proxmox](#proxmox)
