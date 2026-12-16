@@ -10,6 +10,7 @@ resource "proxmox_virtual_environment_vm" "this" {
   clone {
     vm_id     = var.clone_vm_id
     node_name = var.clone_node_name
+    retries   = 3
   }
 
   agent {

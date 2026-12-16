@@ -89,7 +89,7 @@ variable "extra_disks" {
 
 variable "dns_servers" {
   type    = list(string)
-  default = ["10.102.3.20", "1.1.1.1", "8.8.8.8"]
+  default = ["10.102.3.130", "1.1.1.1", "8.8.8.8"]
 }
 
 variable "dns_domain" {

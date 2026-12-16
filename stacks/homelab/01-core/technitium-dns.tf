@@ -3,7 +3,7 @@ module "sb-dc2-technitium-dns" {
 
   name       = "sb-dc2-technitium-dns"
   vm_id      = 101
-  tags       = ["terraform", "01-core", "technitium-dns"]
+  tags       = ["terraform", "01-core"]
   node_name  = "pve2"
   cores      = 2
   memory     = 2048
