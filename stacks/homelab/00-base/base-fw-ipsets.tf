@@ -24,3 +24,12 @@ resource "proxmox_virtual_environment_firewall_ipset" "ceph" {
     comment = "Ceph & migration network"
   }
 }
+resource "proxmox_virtual_environment_firewall_ipset" "dc2" {
+  name    = "dc2"
+  comment = "DC2 networks"
+
+  cidr {
+    name    = "10.102.0.0/16"
+    comment = "DC2 Networks"
+  }
+}

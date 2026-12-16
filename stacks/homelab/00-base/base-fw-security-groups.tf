@@ -1,5 +1,5 @@
-resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_mgmt" {
-  name    = "base-mgmt"
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_ssh-mgmt" {
+  name    = "base_ssh-mgmt"
   comment = "Baseline SSH and ICMP for VMs"
 
   rule {
@@ -20,9 +20,9 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_mgm
   }
 }
 
-resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_web" {
-  name    = "base-web"
-  comment = "Baseline HTTP / HTTPS"
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_http-mgmt" {
+  name    = "base_http-mgmt"
+  comment = "Baseline HTTP"
 
   rule {
     type    = "in"
@@ -32,6 +32,11 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_web
     source  = "+mgmt"
     comment = "Allow HTTP"
   }
+}
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_https-mgmt" {
+  name    = "base_https-mgmt"
+  comment = "Baseline HTTPS"
 
   rule {
     type    = "in"

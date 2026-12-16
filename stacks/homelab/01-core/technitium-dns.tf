@@ -16,7 +16,7 @@ module "sb-dc2-technitium-dns" {
   }
   dns_servers = ["1.1.1.1", "8.8.8.8"]
   networks = [
-    { address = "10.102.3.20/24", gateway = "10.102.3.1" },
+    { bridge = "vlan3", address = "10.102.3.130/24", gateway = "10.102.3.1" }
   ]
   ha = {
     enabled      = true
@@ -40,9 +40,66 @@ resource "proxmox_virtual_environment_firewall_rules" "sb-dc2-technitium-dns" {
   vm_id     = module.sb-dc2-technitium-dns.vm_id
 
   rule {
-    security_group = "base-mgmt"
+    security_group = "base-ssh-mgmt"
+    iface          = "net0"
   }
   rule {
-    security_group = "base-web"
+    security_group = "base_http-mgmt"
+    iface          = "net0"
+  }
+  rule {
+    security_group = "base_https-mgmt"
+    iface          = "net0"
+  }
+  rule {
+    security_group = "dns-dc2"
+    iface          = "net0"
+  }
+  # rule {
+  #   security_group = "webui-mgmt"
+  #   iface          = "net0"
+  # }
+}
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "webui-mgmt" {
+  name = "webui-mgmt"
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "53443"
+    source  = "+mgmt"
+    comment = "Allow HTTPS"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "5380"
+    source  = "+mgmt"
+    comment = "Allow HTTP"
+  }
+}
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "dns-dc2" {
+  name    = "dns-dc2"
+  comment = "DNS DC2"
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "53"
+    source  = "+dc2"
+    comment = "Allow DNS"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "udp"
+    dport   = "53"
+    source  = "+dc2"
+    comment = "Allow DNS"
   }
 }
