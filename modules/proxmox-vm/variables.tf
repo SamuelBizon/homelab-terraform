@@ -74,6 +74,11 @@ variable "clone_node_name" {
   default = "pve1"
 }
 
+variable "clone_retries" {
+  type    = number
+  default = 1
+}
+
 variable "extra_disks" {
   type = list(object({
     interface    = string
@@ -89,7 +94,7 @@ variable "extra_disks" {
 
 variable "dns_servers" {
   type    = list(string)
-  default = ["10.102.3.130", "1.1.1.1", "8.8.8.8"]
+  default = ["10.102.3.130"]
 }
 
 variable "dns_domain" {

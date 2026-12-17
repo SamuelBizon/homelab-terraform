@@ -14,7 +14,7 @@ module "sb-dc2-technitium-dns" {
     order    = 1
     up_delay = 3
   }
-  dns_servers = ["1.1.1.1", "8.8.8.8"]
+  dns_servers = ["9.9.9.9"]
   networks = [
     { bridge = "vlan3", address = "10.102.3.130/24", gateway = "10.102.3.1" }
   ]

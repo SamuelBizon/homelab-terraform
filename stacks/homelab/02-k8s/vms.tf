@@ -18,7 +18,7 @@ module "sb-dc2-k8s-m1" {
     { bridge = "vlan3", address = "10.102.3.121/24", gateway = "10.102.3.1" }
   ]
   ha = {
-    enabled      = false
+    enabled = false
   }
   node_affinity = {
     nodes = {
@@ -49,7 +49,7 @@ module "sb-dc2-k8s-m2" {
     { bridge = "vlan3", address = "10.102.3.122/24", gateway = "10.102.3.1" }
   ]
   ha = {
-    enabled      = false
+    enabled = false
   }
   node_affinity = {
     nodes = {
@@ -80,7 +80,7 @@ module "sb-dc2-k8s-m3" {
     { bridge = "vlan3", address = "10.102.3.123/24", gateway = "10.102.3.1" }
   ]
   ha = {
-    enabled      = false
+    enabled = false
   }
   node_affinity = {
     nodes = {
@@ -111,7 +111,7 @@ module "sb-dc2-k8s-w1" {
     { bridge = "vlan3", address = "10.102.3.124/24", gateway = "10.102.3.1" }
   ]
   ha = {
-    enabled      = false
+    enabled = false
   }
   node_affinity = {
     nodes = {
@@ -142,7 +142,7 @@ module "sb-dc2-k8s-w2" {
     { bridge = "vlan3", address = "10.102.3.125/24", gateway = "10.102.3.1" }
   ]
   ha = {
-    enabled      = false
+    enabled = false
   }
   node_affinity = {
     nodes = {
@@ -173,7 +173,7 @@ module "sb-dc2-k8s-w3" {
     { bridge = "vlan3", address = "10.102.3.126/24", gateway = "10.102.3.1" }
   ]
   ha = {
-    enabled      = false
+    enabled = false
   }
   node_affinity = {
     nodes = {

@@ -11,7 +11,7 @@ Infrastructure as Code for Homelab Infra
 ---
 
 ### Proxmox Infra Overview
-![homelab-proxmox-infra.drawio.png](homelab-proxmox-infra.drawio.png)
+![homelab-proxmox-infra.drawio.png](diagrams/homelab-proxmox-infra.drawio.png)
 
 ---
 
