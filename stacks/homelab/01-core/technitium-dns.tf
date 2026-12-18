@@ -92,7 +92,7 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "dns-dc2"
     proto   = "tcp"
     dport   = "53"
     source  = "+dc2"
-    comment = "Allow DNS"
+    comment = "Allow DNS from dc2"
   }
   rule {
     type    = "in"
@@ -100,6 +100,22 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "dns-dc2"
     proto   = "udp"
     dport   = "53"
     source  = "+dc2"
-    comment = "Allow DNS"
+    comment = "Allow DNS from dc2"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "53"
+    source  = "+vpn"
+    comment = "Allow DNS from vpn"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "udp"
+    dport   = "53"
+    source  = "+vpn"
+    comment = "Allow DNS from vpn"
   }
 }

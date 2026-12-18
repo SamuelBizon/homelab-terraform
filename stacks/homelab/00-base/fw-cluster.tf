@@ -33,6 +33,14 @@ resource "proxmox_virtual_environment_firewall_rules" "cluster" {
   rule {
     type    = "in"
     action  = "ACCEPT"
+    proto   = "icmp"
+    source  = "+mgmt"
+    comment = "Allow Ping to PVE nodes"
+  }
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
     source  = "+ceph"
     comment = "Allow Ceph, migration, and replication"
   }
