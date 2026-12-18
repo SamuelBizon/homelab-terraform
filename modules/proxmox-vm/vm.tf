@@ -50,10 +50,13 @@ resource "proxmox_virtual_environment_vm" "this" {
     }
   }
 
-  startup {
-    order      = var.startup.order
-    up_delay   = var.startup.up_delay
-    down_delay = var.startup.down_delay
+  dynamic "startup" {
+    for_each = var.startup != null ? [1] : []
+    content {
+      order      = var.startup.order
+      up_delay   = var.startup.up_delay
+      down_delay = var.startup.down_delay
+    }
   }
 
   dynamic "network_device" {

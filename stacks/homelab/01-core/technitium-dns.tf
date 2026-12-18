@@ -16,22 +16,13 @@ module "sb-dc2-technitium-dns" {
   }
   dns_servers = ["9.9.9.9"]
   networks = [
-    { bridge = "vlan3", address = "10.102.3.130/24", gateway = "10.102.3.1" }
+    { bridge = "vlan3", address = "10.102.3.130/24", gateway = "10.102.3.1"}
   ]
   ha = {
     enabled      = true
     max_restart  = 2
     max_relocate = 2
-    failback     = true
-  }
-  node_affinity = {
-    nodes = {
-      pve1 = 1
-      pve2 = 2
-      pve3 = 1
-    }
-    strict  = false
-    disable = false
+    failback     = false
   }
 }
 
@@ -40,7 +31,7 @@ resource "proxmox_virtual_environment_firewall_rules" "sb-dc2-technitium-dns" {
   vm_id     = module.sb-dc2-technitium-dns.vm_id
 
   rule {
-    security_group = "base-ssh-mgmt"
+    security_group = "base_ssh-mgmt"
     iface          = "net0"
   }
   rule {

@@ -9,7 +9,7 @@ module "sb-dc2-k8s-m1" {
   memory     = 4096
   disk_size  = 40
   on_boot    = true
-  protection = false
+  protection = true
   startup = {
     order    = 2
     up_delay = 3
@@ -40,7 +40,7 @@ module "sb-dc2-k8s-m2" {
   memory     = 4096
   disk_size  = 40
   on_boot    = true
-  protection = false
+  protection = true
   startup = {
     order    = 2
     up_delay = 3
@@ -71,7 +71,7 @@ module "sb-dc2-k8s-m3" {
   memory     = 4096
   disk_size  = 40
   on_boot    = true
-  protection = false
+  protection = true
   startup = {
     order    = 2
     up_delay = 3
@@ -102,7 +102,7 @@ module "sb-dc2-k8s-w1" {
   memory     = 8192
   disk_size  = 60
   on_boot    = true
-  protection = false
+  protection = true
   startup = {
     order    = 2
     up_delay = 3
@@ -133,7 +133,7 @@ module "sb-dc2-k8s-w2" {
   memory     = 8192
   disk_size  = 60
   on_boot    = true
-  protection = false
+  protection = true
   startup = {
     order    = 2
     up_delay = 3
@@ -164,7 +164,7 @@ module "sb-dc2-k8s-w3" {
   memory     = 8192
   disk_size  = 60
   on_boot    = true
-  protection = false
+  protection = true
   startup = {
     order    = 2
     up_delay = 3

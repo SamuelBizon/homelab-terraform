@@ -113,7 +113,7 @@ variable "startup" {
     up_delay   = optional(number)
     down_delay = optional(number)
   })
-  default = {}
+  default = null
 }
 
 variable "ha" {
