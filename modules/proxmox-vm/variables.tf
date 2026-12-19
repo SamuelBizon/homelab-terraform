@@ -37,6 +37,7 @@ variable "networks" {
     firewall = optional(bool, true)
     address  = optional(string, "dhcp")
     gateway  = optional(string, null)
+    security_groups = optional(list(string), [])
   }))
   default = [{}]
 }

@@ -130,3 +130,29 @@ resource "proxmox_harule" "node_affinity" {
   disable   = var.node_affinity.disable
   comment   = var.node_affinity.comment
 }
+
+### Sec groups ###
+locals {
+  firewall_rules = flatten([
+    for i, net in var.networks : [
+      for group in net.security_groups : {
+        iface = "net${i}"
+        group = group
+      }
+    ]
+  ])
+}
+resource "proxmox_virtual_environment_firewall_rules" "this" {
+  count     = length(local.firewall_rules) > 0 ? 1 : 0
+  node_name = proxmox_virtual_environment_vm.this.node_name
+  vm_id     = proxmox_virtual_environment_vm.this.vm_id
+
+  dynamic "rule" {
+    for_each = local.firewall_rules
+    content {
+      security_group = rule.value.group
+      iface          = rule.value.iface
+    }
+  }
+}
+### Sec groups ###
