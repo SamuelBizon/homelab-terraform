@@ -53,4 +53,12 @@ resource "proxmox_virtual_environment_firewall_rules" "cluster" {
     source  = "10.102.3.116"
     comment = "Allow NodeExporter"
   }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "8006"
+    source  = "10.102.3.116"
+    comment = "Allow PVEExporter"
+  }
 }
