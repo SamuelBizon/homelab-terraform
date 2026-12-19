@@ -47,3 +47,17 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_htt
     comment = "Allow HTTPS"
   }
 }
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "base_node-exporter" {
+  name    = "base_node-exporter"
+  comment = "Allow Node Exporter Monitoring"
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "9100"
+    source  = "10.102.3.116"
+    comment = "Allow Node Exporter Monitoring"
+  }
+}

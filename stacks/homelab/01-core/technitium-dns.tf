@@ -20,7 +20,7 @@ module "sb-dc2-technitium-dns" {
       bridge          = "vlan3",
       address         = "10.102.3.130/24",
       gateway         = "10.102.3.1",
-      security_groups = ["base_ssh-mgmt", "base_http-mgmt", "base_https-mgmt", "dns-dc2"]
+      security_groups = ["base_ssh-mgmt", "base_http-mgmt", "base_https-mgmt", "dns-dc2", "base_node-exporter"]
     }
   ]
   ha = {
