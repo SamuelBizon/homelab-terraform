@@ -26,7 +26,7 @@ module "sb-dc2-k8s-m1" {
         "etcd-masters",
         "kubeletapi-masters",
         "nodeports-dc2",
-        "cilium-nodes"
+        "cilium-allnodes"
         ]
     }
   ]
@@ -70,7 +70,7 @@ module "sb-dc2-k8s-m2" {
         "etcd-masters",
         "kubeletapi-masters",
         "nodeports-dc2",
-        "cilium-nodes"
+        "cilium-allnodes"
         ]
     }
   ]
@@ -114,7 +114,7 @@ module "sb-dc2-k8s-m3" {
         "etcd-masters",
         "kubeletapi-masters",
         "nodeports-dc2",
-        "cilium-nodes"
+        "cilium-allnodes"
         ]
     }
   ]
@@ -156,7 +156,7 @@ module "sb-dc2-k8s-w1" {
         "base_node-exporter",
         "kubeletapi-masters",
         "nodeports-dc2",
-        "cilium-nodes"
+        "cilium-allnodes"
         ]
     }
   ]
@@ -198,7 +198,7 @@ module "sb-dc2-k8s-w2" {
         "base_node-exporter",
         "kubeletapi-masters",
         "nodeports-dc2",
-        "cilium-nodes"
+        "cilium-allnodes"
         ]
     }
   ]
@@ -240,7 +240,7 @@ module "sb-dc2-k8s-w3" {
         "base_node-exporter",
         "kubeletapi-masters",
         "nodeports-dc2",
-        "cilium-nodes"
+        "cilium-allnodes"
         ]
     }
   ]

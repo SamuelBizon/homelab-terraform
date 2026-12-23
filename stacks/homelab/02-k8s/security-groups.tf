@@ -78,17 +78,15 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "nodeport
   }
 }
 
-resource "proxmox_virtual_environment_cluster_firewall_security_group" "cilium-nodes" {
-  name    = "cilium-nodes"
-  comment = "Allow cilium ports from k8s nodes"
-
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "cilium-allnodes" {
+  name    = "cilium-allnodes"
+  comment = "Allow cilium ports from all k8s nodes"
   rule {
     type    = "in"
     action  = "ACCEPT"
-    proto   = "udp"
-    dport   = "8472"
+    proto   = "icmp"
     source  = local.ipset_k8s_nodes
-    comment = "Cilium VXLAN tunnel"
+    comment = "Cilium health"
   }
   rule {
     type    = "in"
@@ -101,16 +99,49 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "cilium-n
   rule {
     type    = "in"
     action  = "ACCEPT"
-    proto   = "icmp"
+    proto   = "tcp"
+    dport   = "4244"
     source  = local.ipset_k8s_nodes
-    comment = "Cilium health"
+    comment = "Cilium Hubble Server"
   }
   rule {
     type    = "in"
     action  = "ACCEPT"
     proto   = "tcp"
-    dport   = "4244"
+    dport   = "4245"
     source  = local.ipset_k8s_nodes
-    comment = "Cilium Hubble"
+    comment = "Cilium Hubble Relay"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "4250"
+    source  = local.ipset_k8s_nodes
+    comment = "Mutual Auth"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "udp"
+    dport   = "8472"
+    source  = local.ipset_k8s_nodes
+    comment = "Cilium VXLAN tunnel"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "9962:9964"
+    source  = local.ipset_k8s_nodes
+    comment = "Cilium agent+operator+envoy prometheus metrics"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "udp"
+    dport   = "51871"
+    source  = local.ipset_k8s_nodes
+    comment = "WireGuard encryption tunnel endpoint"
   }
 }
