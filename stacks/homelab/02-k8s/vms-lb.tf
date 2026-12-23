@@ -19,7 +19,12 @@ module "sb-dc2-k8s-lb1" {
       bridge          = "vlan3",
       address         = "10.102.3.128/24",
       gateway         = "10.102.3.1",
-      security_groups = ["base_ssh-mgmt", "base_node-exporter", "kubeapi-dc2"]
+      security_groups = [
+        "base_ssh-mgmt",
+        "base_node-exporter",
+        "kubeapi-dc2",
+        "vrrp-k8slb"
+        ]
     }
   ]
   ha = {
@@ -56,7 +61,12 @@ module "sb-dc2-k8s-lb2" {
       bridge          = "vlan3",
       address         = "10.102.3.129/24",
       gateway         = "10.102.3.1",
-      security_groups = ["base_ssh-mgmt", "base_node-exporter", "kubeapi-dc2"]
+      security_groups = [
+        "base_ssh-mgmt",
+        "base_node-exporter",
+        "kubeapi-dc2",
+        "vrrp-k8slb"
+        ]
     }
   ]
   ha = {

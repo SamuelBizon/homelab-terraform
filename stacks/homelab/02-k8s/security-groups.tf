@@ -28,6 +28,19 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "kubeapi-
   }
 }
 
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "vrrp-k8slb" {
+  name    = "vrrp-k8slb"
+  comment = "Allow vrrp from k8s lb nodes"
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "vrrp"
+    source  = local.ipset_k8s_lbs
+    comment = "Allow vrrp from k8s lbs"
+  }
+}
+
 resource "proxmox_virtual_environment_cluster_firewall_security_group" "etcd-masters" {
   name    = "etcd-masters"
   comment = "Allow etcd from masters"
