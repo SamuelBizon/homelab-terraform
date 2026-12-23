@@ -25,7 +25,8 @@ module "sb-dc2-k8s-m1" {
         "kubeapi-dc2",
         "etcd-masters",
         "kubeletapi-masters",
-        "nodeports-dc2"
+        "nodeports-dc2",
+        "cilium-nodes"
         ]
     }
   ]
@@ -68,7 +69,8 @@ module "sb-dc2-k8s-m2" {
         "kubeapi-dc2",
         "etcd-masters",
         "kubeletapi-masters",
-        "nodeports-dc2"
+        "nodeports-dc2",
+        "cilium-nodes"
         ]
     }
   ]
@@ -111,7 +113,8 @@ module "sb-dc2-k8s-m3" {
         "kubeapi-dc2",
         "etcd-masters",
         "kubeletapi-masters",
-        "nodeports-dc2"
+        "nodeports-dc2",
+        "cilium-nodes"
         ]
     }
   ]
@@ -152,7 +155,8 @@ module "sb-dc2-k8s-w1" {
         "base_ssh-mgmt",
         "base_node-exporter",
         "kubeletapi-masters",
-        "nodeports-dc2"
+        "nodeports-dc2",
+        "cilium-nodes"
         ]
     }
   ]
@@ -193,7 +197,8 @@ module "sb-dc2-k8s-w2" {
         "base_ssh-mgmt",
         "base_node-exporter",
         "kubeletapi-masters",
-        "nodeports-dc2"
+        "nodeports-dc2",
+        "cilium-nodes"
         ]
     }
   ]
@@ -234,7 +239,8 @@ module "sb-dc2-k8s-w3" {
         "base_ssh-mgmt",
         "base_node-exporter",
         "kubeletapi-masters",
-        "nodeports-dc2"
+        "nodeports-dc2",
+        "cilium-nodes"
         ]
     }
   ]

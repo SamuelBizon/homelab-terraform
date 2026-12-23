@@ -1,6 +1,7 @@
 locals {
   ipset_k8s_lbs = "+dc/${proxmox_virtual_environment_firewall_ipset.k8s-lbs.name}"
   ipset_k8s_masters = "+dc/${proxmox_virtual_environment_firewall_ipset.k8s-masters.name}"
+  ipset_k8s_nodes = "+dc/${proxmox_virtual_environment_firewall_ipset.k8s-nodes.name}"
   ipset_dc2    = "+dc/dc2"
   ipset_vpn    = "+dc/vpn"
 }
@@ -74,5 +75,42 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "nodeport
     dport   = "30000:32767"
     source  = local.ipset_dc2
     comment = "Allow nodeports from dc2"
+  }
+}
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "cilium-nodes" {
+  name    = "cilium-nodes"
+  comment = "Allow cilium ports from k8s nodes"
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "udp"
+    dport   = "8472"
+    source  = local.ipset_k8s_nodes
+    comment = "Cilium VXLAN tunnel"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "4240"
+    source  = local.ipset_k8s_nodes
+    comment = "Cilium health"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "icmp"
+    source  = local.ipset_k8s_nodes
+    comment = "Cilium health"
+  }
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "4244"
+    source  = local.ipset_k8s_nodes
+    comment = "Cilium Hubble"
   }
 }
